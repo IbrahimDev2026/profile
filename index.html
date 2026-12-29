@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ibrahim Saoudi | Portfolio</title>
+  <meta name="description" content="Portfolio of Ibrahim Saoudi, Computer Science student and web developer: projects, skills, photos and contact.">
+  <meta property="og:title" content="Ibrahim Saoudi | Portfolio">
+  <meta property="og:description" content="Projects, skills and contact.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip"></a>
+  <div id="progress" aria-hidden="true"></div>
+  <button id="toTop" class="icon-btn" type="button" hidden>↑</button>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Ibrahim Saoudi">
+        <img src="assets/logo/logo.svg" alt="" width="40" height="40">
+        <span data-i18n="name"></span>
+      </a>
+      <nav id="nav" class="nav">
+        <a href="#about" data-i18n="navAbout"></a>
+        <a href="#skills" data-i18n="navSkills"></a>
+        <a href="#projects" data-i18n="navProjects"></a>
+        <a href="#blog" data-i18n="navBlog" data-blog></a>
+        <a href="#gallery" data-i18n="navGallery"></a>
+        <a href="#contact" data-i18n="navContact"></a>
+      </nav>
+      <div class="tools">
+        <button id="langBtn" class="icon-btn" type="button"></button>
+        <button id="themeBtn" class="icon-btn" type="button">◐</button>
+        <button id="menuBtn" class="icon-btn menu" type="button" aria-controls="nav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hello"></p>
+          <h1 data-i18n="name"></h1>
+          <p class="role" data-i18n="role"></p>
+          <p class="lead" data-i18n="intro"></p>
+          <div class="actions">
+            <a class="btn primary" href="#projects" data-i18n="seeProjects"></a>
+            <button class="btn" type="button" data-cv data-i18n="downloadCv"></button>
+          </div>
+          <div class="social" data-social></div>
+        </div>
+        <div class="code-card" aria-hidden="true" dir="ltr">
+          <div class="dots"><i></i><i></i><i></i></div>
+<pre><code><b>const</b> developer = {
+  name: <em>'Ibrahim Saoudi'</em>,
+  field: <em>'Computer Science'</em>,
+  web: [<em>'HTML'</em>, <em>'CSS'</em>, <em>'JS'</em>],
+  also: [<em>'C'</em>, <em>'Java'</em>, <em>'MySQL'</em>]
+};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid reveal">
+        <img class="avatar" src="assets/images/profile/me.svg" alt="Ibrahim Saoudi" width="220" height="220"
+             onerror="this.onerror=null;this.src='assets/logo/logo.svg'">
+        <div>
+          <h2 data-i18n="aboutTitle"></h2>
+          <p data-i18n="aboutText1"></p>
+          <p data-i18n="aboutText2"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="alt">
+      <div class="wrap reveal">
+        <h2 data-i18n="skillsTitle"></h2>
+        <div id="skillList" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap reveal">
+        <h2 data-i18n="projectsTitle"></h2>
+        <div id="projectList" class="projects"></div>
+
+        <div class="pad card">
+          <div class="pad-head">
+            <h3 data-i18n="padTitle"></h3>
+            <div class="pad-tools">
+              <label><span data-i18n="padColor"></span> <input id="padColor" type="color" value="#14b8a6"></label>
+              <label><span data-i18n="padSize"></span> <input id="padSize" type="range" min="2" max="20" value="5"></label>
+              <button id="padClear" class="btn small" type="button" data-i18n="padClear"></button>
+            </div>
+          </div>
+          <canvas id="pad" width="1000" height="360"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="alt" data-blog>
+      <div class="wrap reveal">
+        <h2 data-i18n="blogTitle"></h2>
+        <div id="postList" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap reveal">
+        <h2 data-i18n="galleryTitle"></h2>
+        <div id="filters" class="filters"></div>
+        <div id="galleryList" class="gallery"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="alt">
+      <div class="wrap narrow reveal">
+        <h2 data-i18n="contactTitle"></h2>
+        <p data-i18n="contactText"></p>
+        <div class="social" data-social></div>
+        <form id="form" class="card" novalidate>
+          <label><span data-i18n="fName"></span><input name="name" autocomplete="name" required></label>
+          <label><span data-i18n="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span data-i18n="fMessage"></span><textarea name="message" rows="5" maxlength="1500" required></textarea></label>
+          <button class="btn primary" type="submit" data-i18n="send"></button>
+          <p id="formStatus" role="status"></p>
+          <a id="tgLink" class="btn primary" target="_blank" rel="noopener" hidden data-i18n="openTelegram"></a>
+          <a id="mailLink" class="btn" hidden data-i18n="openMail"></a>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year"></span> <span data-i18n="name"></span></span>
+      <a href="#home" data-i18n="backTop"></a>
+    </div>
+  </footer>
+
+  <dialog id="lightbox">
+    <button id="lbClose" class="icon-btn" type="button">✕</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <div class="lb-nav">
+      <button id="lbPrev" class="icon-btn" type="button">‹</button>
+      <button id="lbNext" class="icon-btn" type="button">›</button>
+    </div>
+  </dialog>
+
+  <div id="cv" aria-hidden="true"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
